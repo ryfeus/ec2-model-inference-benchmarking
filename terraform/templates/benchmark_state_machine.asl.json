@@ -1,0 +1,127 @@
+{
+  "Comment": "Run ONNX inference benchmark matrix on AWS Batch.",
+  "StartAt": "RunBenchmarkMatrix",
+  "States": {
+    "RunBenchmarkMatrix": {
+      "Type": "Map",
+      "ItemsPath": "$.benchmarks",
+      "MaxConcurrency": ${max_map_concurrency},
+      "ResultPath": null,
+      "Iterator": {
+        "StartAt": "SubmitBenchmarkJob",
+        "States": {
+          "SubmitBenchmarkJob": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::batch:submitJob.sync",
+            "Parameters": {
+              "JobName.$": "$.name",
+              "JobQueue.$": "$.jobQueueArn",
+              "JobDefinition.$": "$.jobDefinitionArn",
+              "ContainerOverrides": {
+                "ResourceRequirements.$": "$.resourceRequirements",
+                "Environment": [
+                  {
+                    "Name": "MODEL_S3_URI",
+                    "Value.$": "$.modelS3Uri"
+                  },
+                  {
+                    "Name": "INPUTS_S3_URI",
+                    "Value.$": "$.inputsS3Uri"
+                  },
+                  {
+                    "Name": "OUTPUT_S3_URI",
+                    "Value.$": "$.outputS3Uri"
+                  },
+                  {
+                    "Name": "RUN_ID",
+                    "Value.$": "$.runId"
+                  },
+                  {
+                    "Name": "MODEL_ID",
+                    "Value.$": "$.modelId"
+                  },
+                  {
+                    "Name": "RUNTIME",
+                    "Value.$": "$.runtime"
+                  },
+                  {
+                    "Name": "MODEL_FAMILY",
+                    "Value.$": "$.modelFamily"
+                  },
+                  {
+                    "Name": "MODEL_TASK",
+                    "Value.$": "$.modelTask"
+                  },
+                  {
+                    "Name": "EXECUTION_PROVIDER",
+                    "Value.$": "$.executionProvider"
+                  },
+                  {
+                    "Name": "INSTANCE_TYPE",
+                    "Value.$": "$.instanceType"
+                  },
+                  {
+                    "Name": "ARCH",
+                    "Value.$": "$.arch"
+                  },
+                  {
+                    "Name": "ACCELERATOR",
+                    "Value.$": "$.accelerator"
+                  },
+                  {
+                    "Name": "BATCH_SIZE",
+                    "Value.$": "$.batchSize"
+                  },
+                  {
+                    "Name": "CONCURRENCY",
+                    "Value.$": "$.concurrency"
+                  },
+                  {
+                    "Name": "WARMUP_ITERATIONS",
+                    "Value.$": "$.warmupIterations"
+                  },
+                  {
+                    "Name": "BENCHMARK_ITERATIONS",
+                    "Value.$": "$.benchmarkIterations"
+                  },
+                  {
+                    "Name": "VCPUS_REQUESTED",
+                    "Value.$": "$.vcpusRequested"
+                  },
+                  {
+                    "Name": "MEMORY_MIB_REQUESTED",
+                    "Value.$": "$.memoryMiBRequested"
+                  },
+                  {
+                    "Name": "GPU_COUNT_REQUESTED",
+                    "Value.$": "$.gpuCountRequested"
+                  },
+                  {
+                    "Name": "INPUT_PROFILE_JSON",
+                    "Value.$": "$.inputProfileJson"
+                  }
+                ]
+              },
+              "PropagateTags": true,
+              "Tags": {
+                "Project": "onnx-ec2-benchmark"
+              }
+            },
+            "Retry": [
+              {
+                "ErrorEquals": ["Batch.AWSBatchException", "States.TaskFailed"],
+                "IntervalSeconds": 30,
+                "MaxAttempts": 2,
+                "BackoffRate": 2.0
+              }
+            ],
+            "ResultPath": null,
+            "OutputPath": "$.runId",
+            "End": true
+          }
+        }
+      },
+      "End": true
+    }
+  }
+}

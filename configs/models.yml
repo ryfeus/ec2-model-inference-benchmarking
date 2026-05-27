@@ -1,0 +1,150 @@
+models:
+  - id: vision_mobilenetv2_12
+    priority: P0
+    family: vision
+    task: image_classification
+    runtime: ort
+    source_type: huggingface
+    repo_id: onnxmodelzoo/mobilenetv2-12
+    artifact_hint: "*.onnx"
+    fallback_repo_id:
+    fallback_artifact_hint:
+    input_profile:
+      image_size: [224, 224]
+      batch_sizes: [1, 8, 32, 64]
+    benchmark_profile:
+      warmup_iterations: 50
+      measurement_iterations: 1000
+      concurrency: [1, 2, 4]
+
+  - id: vision_resnet50_v2_7
+    priority: P0
+    family: vision
+    task: image_classification
+    runtime: ort
+    source_type: huggingface
+    repo_id: onnxmodelzoo/resnet50-v2-7
+    artifact_hint: "*.onnx"
+    fallback_repo_id:
+    fallback_artifact_hint:
+    input_profile:
+      image_size: [224, 224]
+      batch_sizes: [1, 8, 16, 32]
+    benchmark_profile:
+      warmup_iterations: 50
+      measurement_iterations: 1000
+      concurrency: [1, 2, 4]
+
+  - id: vision_dinov2_small
+    priority: P0
+    family: vision
+    task: image_feature_extraction
+    runtime: ort
+    source_type: huggingface
+    repo_id: onnx-community/dinov2-small-ONNX
+    artifact_hint: "onnx/model.onnx"
+    fallback_repo_id: sefaburak/dinov2-small-onnx
+    fallback_artifact_hint: "dinov2_vits14.onnx"
+    input_profile:
+      image_size: [224, 224]
+      batch_sizes: [1, 4, 8, 16]
+    benchmark_profile:
+      warmup_iterations: 30
+      measurement_iterations: 500
+      concurrency: [1, 2]
+
+  - id: text_distilbert_sst2
+    priority: P0
+    family: text_encoder
+    task: sequence_classification
+    runtime: ort
+    source_type: huggingface
+    repo_id: distilbert/distilbert-base-uncased-finetuned-sst-2-english
+    artifact_hint: "onnx/model.onnx"
+    fallback_repo_id: onnxport/distilbert-base-uncased-onnx
+    fallback_artifact_hint: "onnx/model.onnx"
+    input_profile:
+      sequence_lengths: [32, 128, 256]
+      batch_sizes: [1, 8, 32, 64]
+    benchmark_profile:
+      warmup_iterations: 50
+      measurement_iterations: 1000
+      concurrency: [1, 2, 4, 8]
+
+  - id: embed_all_minilm_l6_v2
+    priority: P0
+    family: embedding
+    task: text_embedding
+    runtime: ort
+    source_type: huggingface
+    repo_id: onnx-models/all-MiniLM-L6-v2-onnx
+    artifact_hint: "*.onnx"
+    fallback_repo_id: onnx-community/all-MiniLM-L6-v2-ONNX
+    fallback_artifact_hint: "onnx/model.onnx"
+    input_profile:
+      sequence_lengths: [32, 128, 256]
+      batch_sizes: [1, 8, 32, 64]
+    benchmark_profile:
+      warmup_iterations: 50
+      measurement_iterations: 1000
+      concurrency: [1, 2, 4, 8]
+
+  - id: embed_bge_small_en_v15_quantized
+    priority: P0
+    family: embedding
+    task: text_embedding
+    runtime: ort
+    source_type: huggingface
+    repo_id: Qdrant/bge-small-en-v1.5-onnx-Q
+    artifact_hint: "*.onnx"
+    fallback_repo_id: onnx-community/bge-small-en-v1.5-ONNX
+    fallback_artifact_hint: "onnx/model.onnx"
+    input_profile:
+      sequence_lengths: [32, 128, 512]
+      batch_sizes: [1, 8, 32, 64]
+    benchmark_profile:
+      warmup_iterations: 50
+      measurement_iterations: 1000
+      concurrency: [1, 2, 4, 8]
+
+  - id: rerank_ms_marco_minilm_l6_v2
+    priority: P0
+    family: reranker
+    task: query_passage_reranking
+    runtime: ort
+    source_type: huggingface
+    repo_id: cross-encoder/ms-marco-MiniLM-L6-v2
+    artifact_hint: "onnx/model.onnx"
+    fallback_repo_id:
+    fallback_artifact_hint:
+    input_profile:
+      query_lengths: [16, 32]
+      passage_lengths: [128, 256]
+      candidate_counts: [10, 50, 100]
+      pair_batch_sizes: [8, 32, 64]
+    benchmark_profile:
+      warmup_iterations: 30
+      measurement_iterations: 300
+      concurrency: [1, 2, 4]
+
+  - id: ie_gliner2_multi_v1_onnx_experimental
+    priority: P0
+    family: information_extraction
+    task: schema_conditioned_ner_and_text_classification
+    runtime: gliner2-onnx
+    source_type: huggingface
+    repo_id: lmo3/gliner2-multi-v1-onnx
+    artifact_hint: "*.onnx"
+    fallback_repo_id:
+    fallback_artifact_hint:
+    python_package: gliner2-onnx
+    experimental_runtime: true
+    notes: Experimental ONNX GLiNER2 path. Keep results labeled separately from official PyTorch GLiNER2.
+    input_profile:
+      document_token_lengths: [128, 512, 1024]
+      schema_label_counts: [4, 16, 32]
+      batch_sizes: [1, 4, 8]
+    benchmark_profile:
+      warmup_iterations: 20
+      measurement_iterations: 300
+      concurrency: [1, 2, 4]

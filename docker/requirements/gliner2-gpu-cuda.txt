@@ -1,0 +1,6 @@
+boto3
+onnxruntime-gpu
+psutil
+pynvml
+transformers
+huggingface-hub

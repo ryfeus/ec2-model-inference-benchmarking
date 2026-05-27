@@ -1,0 +1,41 @@
+matrices:
+  p1a_smoke:
+    description: Minimal plain-ORT smoke across all six default instance types.
+    ec2_target_ids:
+      - c8a_xlarge
+      - c8g_xlarge
+      - c8i_xlarge
+      - g4dn_xlarge
+      - g5_xlarge
+      - g6_xlarge
+    model_ids:
+      - vision_resnet50_v2_7
+      - embed_bge_small_en_v15_quantized
+      - rerank_ms_marco_minilm_l6_v2
+
+  p1a_full:
+    description: Full plain-ORT benchmark matrix across all six default instance types.
+    ec2_target_ids:
+      - c8a_xlarge
+      - c8g_xlarge
+      - c8i_xlarge
+      - g4dn_xlarge
+      - g5_xlarge
+      - g6_xlarge
+    model_ids:
+      - vision_mobilenetv2_12
+      - vision_resnet50_v2_7
+      - vision_dinov2_small
+      - text_distilbert_sst2
+      - embed_all_minilm_l6_v2
+      - embed_bge_small_en_v15_quantized
+      - rerank_ms_marco_minilm_l6_v2
+
+  p1b_gliner2_smoke:
+    description: Experimental GLiNER2 ONNX smoke across representative CPU and GPU targets.
+    ec2_target_ids:
+      - c8a_xlarge
+      - c8g_xlarge
+      - g6_xlarge
+    model_ids:
+      - ie_gliner2_multi_v1_onnx_experimental

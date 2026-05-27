@@ -1,0 +1,123 @@
+ec2_targets:
+  - id: c8a_xlarge
+    priority: P0
+    instance_type: c8a.xlarge
+    arch: x86_64
+    processor_family: amd_epyc
+    accelerator: cpu
+    image_tag: cpu-x86
+    aws_batch_gpu_count: 0
+    job_defaults:
+      vcpus: 4
+      memory_mib: 7000
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_small_schema
+
+  - id: c8g_xlarge
+    priority: P0
+    instance_type: c8g.xlarge
+    arch: arm64
+    processor_family: aws_graviton4
+    accelerator: cpu
+    image_tag: cpu-arm64
+    aws_batch_gpu_count: 0
+    job_defaults:
+      vcpus: 4
+      memory_mib: 7000
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_small_schema
+
+  - id: c8i_xlarge
+    priority: P0
+    instance_type: c8i.xlarge
+    arch: x86_64
+    processor_family: intel_xeon
+    accelerator: cpu
+    image_tag: cpu-x86
+    aws_batch_gpu_count: 0
+    job_defaults:
+      vcpus: 4
+      memory_mib: 7000
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_small_schema
+
+  - id: g4dn_xlarge
+    priority: P1
+    instance_type: g4dn.xlarge
+    arch: x86_64
+    processor_family: intel_xeon
+    accelerator: nvidia
+    gpu_name: nvidia_t4
+    gpu_memory_gib: 16
+    image_tag: gpu-cuda
+    aws_batch_gpu_count: 1
+    job_defaults:
+      vcpus: 4
+      memory_mib: 14000
+      gpu_count: 1
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_gpu
+
+  - id: g5_xlarge
+    priority: P1
+    instance_type: g5.xlarge
+    arch: x86_64
+    processor_family: amd_epyc
+    accelerator: nvidia
+    gpu_name: nvidia_a10g
+    gpu_memory_gib: 22
+    image_tag: gpu-cuda
+    aws_batch_gpu_count: 1
+    job_defaults:
+      vcpus: 4
+      memory_mib: 14000
+      gpu_count: 1
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_gpu
+
+  - id: g6_xlarge
+    priority: P1
+    instance_type: g6.xlarge
+    arch: x86_64
+    processor_family: amd_epyc
+    accelerator: nvidia
+    gpu_name: nvidia_l4
+    gpu_memory_gib: 24
+    image_tag: gpu-cuda
+    aws_batch_gpu_count: 1
+    job_defaults:
+      vcpus: 4
+      memory_mib: 14000
+      gpu_count: 1
+      max_vcpus_for_compute_environment: 16
+    workload_fit:
+      - vision
+      - text_classification
+      - embedding
+      - reranking
+      - gliner2_gpu

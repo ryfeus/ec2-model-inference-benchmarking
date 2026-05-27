@@ -1,0 +1,16 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+.terraform/
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+terraform-output.json
+/.venv
+/.build
+.state-backups/
+execution-input/*.json
+*-results.csv
+*-performance-summary.csv
+sample-inputs/.DS_Store
+.DS_Store
